@@ -18,7 +18,7 @@
     .topbar { position:sticky;top:0;z-index:20; padding:19px 22px 15px;background:#ffffffed;backdrop-filter:blur(14px);border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:baseline;gap:10px; }
     .brand { font:800 25px/1 Georgia,serif; letter-spacing:-.9px; }
     .section-name { font-size:11px;font-weight:700;color:#666;letter-spacing:1.2px; }
-    main { padding:23px 18px calc(106px + env(safe-area-inset-bottom)); min-height:calc(100dvh - 65px); }
+    main { padding:23px 18px calc(106px + env(safe-area-inset-bottom)); min-height:0; }
     .page { display:none; animation:fade .2s ease; }
     .page.active { display:block; }
     @keyframes fade { from{opacity:.5;transform:translateY(3px)} to{opacity:1;transform:none} }
@@ -98,8 +98,44 @@
     body.viewer-open .tabbar{visibility:hidden;pointer-events:none;}
     .viewer-header{display:flex;align-items:center;justify-content:space-between;padding:calc(14px + env(safe-area-inset-top)) 18px 12px;font-size:13px;}
     .viewer-header button,.viewer-stage button{color:#fff;background:#ffffff20;border:0;border-radius:100%;width:39px;height:39px;font-size:22px;}
-    .viewer-stage{display:flex;align-items:center;justify-content:space-between;gap:8px;flex:1;min-height:0;padding:12px;touch-action:pan-y;}
-    .viewer-picture{flex:1;min-width:0;max-height:100%;height:70%;display:grid;place-items:center;background:#292929;border-radius:15px;overflow:hidden;}
+
+.viewer-stage {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+
+  flex: 1;
+  min-height: 0;
+  padding: 8px;
+
+  touch-action: pan-y;
+}
+
+
+.viewer-picture {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  overflow: hidden;
+}
+
+.viewer-picture img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
     .viewer-picture img{max-width:100%;max-height:100%;width:100%;height:100%;object-fit:contain;}
     .viewer-picture svg{height:70px;width:70px;stroke:#777;}
     .viewer-caption{text-align:center;min-height:80px;padding:15px 20px calc(22px + env(safe-area-inset-bottom));font-size:13px;}
@@ -107,12 +143,29 @@
     .hidden{display:none!important;}
     footer{font-size:10px;letter-spacing:.5px;text-align:center;color:#999;padding:32px 0 10px;}
     @media(max-width:360px){main{padding-left:13px;padding-right:13px}.profile-cover{gap:10px}.avatar-placeholder{width:103px;height:117px}.data-row{grid-template-columns:90px 1fr}.two-col{grid-template-columns:1fr 1fr}.two-col .card{padding:11px}}
-    @media(min-width:700px){.app{margin:24px auto;min-height:calc(100dvh - 48px);border-radius:25px;overflow:clip;border:1px solid #e9e9e9}.tabbar{bottom:0;border-radius:18px 18px 0 0;}.overlay{top:24px;bottom:24px;border-radius:24px;}}
+    @media(min-width:700px){.app{margin:24px auto;min-height:calc(100dvh - 48px);border-radius:25px;overflow:clip;border:1px solid #e9e9e9}.tabbar{bottom:0;border-radius:18px 18px 0 0;}}
     @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important}}
 
 /* ===== GISELLINE PINKCORE DESIGN SYSTEM ===== */
 :root{--bg:#fff5f8;--paper:#fffcfd;--ink:#543649;--muted:#967a8b;--line:#efdbe4;--card:#fff8fb;--accent:#d6739e;--accent-strong:#b8507f;--radius:20px;}
-body{background:repeating-linear-gradient(135deg,#fff4f8 0 22px,#fdebf2 22px 23px,#fff8fa 23px 45px);color:var(--ink);}
+
+body {
+  background:
+    radial-gradient(
+      ellipse at 80% 15%,
+      #f3e8f6 0%,
+      transparent 55%
+    ),
+    radial-gradient(
+      ellipse at 20% 85%,
+      #f7e2ec 0%,
+      transparent 60%
+    ),
+    #fffbfd;
+
+  background-attachment: fixed;
+}
+
 .app{background:#fffcfd;box-shadow:0 10px 55px #bf739423;}
 .topbar{background:#fffcfdf2;border-bottom:1px solid #f1dfe6;padding:20px 22px 17px;align-items:center;}
 .brand{font:italic 37px/1 'Times New Roman',Georgia,serif;letter-spacing:-2px;color:#d96a96;font-weight:400;}
@@ -147,7 +200,21 @@ main{padding:20px 17px calc(120px + env(safe-area-inset-bottom));}
 .two-col .card{background:#fff9fb;}
 .content-list span{color:#a38094;}
 details{border-color:#efdde6;background:#fffafb;}
-summary:after{color:#c283a1;}details p{color:#9b7a8d;}
+
+summary::after {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-right: 2px solid #c283a1;
+  border-bottom: 2px solid #c283a1;
+  transform: rotate(45deg);
+  transition: transform 0.2s ease;
+  flex-shrink: 0;
+}
+
+details[open] summary::after {
+  transform: rotate(225deg);
+}
 .gallery-head h1{color:#905071;}.gallery-head span{color:#b68ba0;}
 .photo{background:linear-gradient(135deg,#fae5ee,#f8eff3);border:1px solid #f3dce6;border-radius:11px;color:#ce9aaf;}
 .photo:nth-child(3n + 2){background:linear-gradient(140deg,#f9edf2,#efd5e2)}
@@ -170,41 +237,268 @@ footer{color:#ba92a6;}
   object-fit: contain;
   flex-shrink: 0;
 }
+/* 이미지 파일 업로드 시 자동 표시되는 영역 */
+.hero .hero-image {
+  position:absolute; inset:0; width:100%; height:100%;
+  object-fit:cover; display:none; z-index:2;
+}
+.hero.has-image .hero-image { display:block; }
+.hero.has-image > :not(.hero-image) { visibility:hidden; }
+.hero.has-image::before,.hero.has-image::after { display:none; }
+.avatar-placeholder .profile-image {
+  width:100%; height:100%; object-fit:cover; display:none;
+  position:absolute; inset:0;
+}
+.avatar-placeholder.has-image .profile-image { display:block; }
+.avatar-placeholder.has-image svg { display:none; }
 
-/* 홈페이지 준비중 화면 */
-#coming-soon {
-  position: fixed;
-  inset: 0;
-  z-index: 99999;
+/* ===== 전체 본문 가독성 개선 ===== */
 
+/* 홈 소개 문구 */
+.intro p {
+  font-size: 14px;
+  line-height: 1.85;
+}
+
+/* 카드 설명 및 일반 본문 */
+.small {
+  font-size: 13px;
+  line-height: 1.75;
+}
+
+/* 프로필 기본 정보 */
+.data-row {
+  font-size: 13px;
+}
+
+/* 프로필 키워드, 취향 */
+.chip {
+  font-size: 13px;
+}
+
+/* 좋아하는 것 아이콘 설명 */
+.icon-item {
+  font-size: 12px;
+}
+
+/* 방송 규칙, 성격 설명 */
+.body-list {
+  font-size: 13px;
+}
+
+/* 방송 콘텐츠 안내 */
+.content-list div {
+  font-size: 13px;
+}
+
+/* FAQ 질문과 답변 */
+summary,
+details p {
+  font-size: 13px;
+}
+
+/* 홈 메뉴 설명 */
+.menu-card small {
+  font-size: 12px;
+}
+
+/* SNS 바로가기 */
+.link-card {
+  font-size: 13px;
+}
+
+/* 사진첩 설명 */
+.gallery-note {
+  font-size: 12px;
+}
+.profile-cover p {
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+/* ===== PHOTO ALBUM: clean in-app gallery viewer ===== */
+.overlay.gallery-viewer {
+  background: #fff;
+  color: #302632;
+}
+.gallery-viewer .viewer-header {
+  flex: 0 0 auto;
+  min-height: 62px;
+  padding: calc(12px + env(safe-area-inset-top)) 16px 12px;
+  border-bottom: 1px solid #f7edf2;
+  background: #fff;
+}
+.gallery-viewer .viewer-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  width: auto;
+  height: 38px;
+  border: 0;
+  padding: 0 8px 0 0;
+  background: transparent;
+  color: #8e5372;
+  font-size: 14px;
+  font-weight: 700;
+  border-radius: 0;
+}
+.gallery-viewer .viewer-back svg { width: 21px; height: 21px; }
+.gallery-viewer #viewer-index {
+  font-size: 13px;
+  font-weight: 600;
+  color: #b1879c;
+  font-variant-numeric: tabular-nums;
+}
+.gallery-viewer .viewer-stage {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  padding: 12px 0;
+  background: #fff;
+  overflow: hidden;
+  touch-action: pan-y;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.gallery-viewer .viewer-stage.dragging { cursor: grabbing; }
+.gallery-viewer .viewer-picture {
+  width: 100%;
+  height: 100%;
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
   display: flex;
   align-items: center;
   justify-content: center;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  overflow: hidden;
+}
+.gallery-viewer .viewer-picture img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+.gallery-viewer .viewer-picture svg { color: #bc99aa; }
+.gallery-viewer .viewer-thumbnails {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 82px;
+  padding: 12px 16px calc(16px + env(safe-area-inset-bottom));
+  overflow-x: auto;
+  background: #fff;
+  border-top: 1px solid #f7edf2;
+}
+.gallery-viewer .viewer-thumb {
+  display: block;
+  flex: 0 0 56px;
+  width: 56px;
+  height: 56px;
+  padding: 2px;
+  background: #fbedf3;
+  border: 2px solid transparent;
+  border-radius: 9px;
+  overflow: hidden;
+  opacity: .65;
+  transition: border-color .15s, opacity .15s;
+}
+.gallery-viewer .viewer-thumb.active {
+  border-color: #cf78a1;
+  opacity: 1;
+}
+.gallery-viewer .viewer-thumb:focus-visible {
+  outline: 2px solid #a55479;
+  outline-offset: 2px;
+}
+.gallery-viewer .viewer-thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 5px;
+}
+.gallery-viewer .viewer-thumb svg { width: 28px; height: 28px; }
 
-  background: rgba(255, 245, 250, 0.25);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-
-  /* 뒤쪽 홈페이지 클릭 방지 */
-  pointer-events: auto;
+/* PC 사진첩 뷰어: 사이트 너비 내에서 화면 높이 전체 사용 */
+@media (min-width: 700px) {
+  .overlay.gallery-viewer {
+    top: 0;
+    bottom: 0;
+    height: 100dvh;
+    border-radius: 0;
+    border: none;
+  }
 }
 
-.coming-soon-text {
-  font-size: 42px;
-  font-weight: 900;
-  color: #ff408c;
-  letter-spacing: -2px;
 
-  -webkit-text-stroke: 1px #ff408c;
-  text-shadow:
-    2px 2px 0 white,
-    -2px -2px 0 white;
+
+/* ===== 페이지 높이 및 핑크 스크롤바 ===== */
+/* 짧은 탭은 페이지가 화면보다 커지지 않게 하고,
+   내용이 긴 프로필/방송 탭만 자연스럽게 스크롤합니다. */
+html {
+  scrollbar-width: thin;                    /* Firefox 및 최신 브라우저 */
+  scrollbar-color: #e9b7cc #fff4f8;
 }
 
-  </style>
+/* Chrome / Edge / Safari 계열 */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: #fff4f8; }
+::-webkit-scrollbar-thumb {
+  background: #e9b7cc;
+  border: 2px solid #fff4f8;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover { background: #d98caf; }
+
+/* PC의 앱 외곽은 화면 높이를 유지하되, 내부 main에
+   별도의 100vh 최소 높이를 추가하지 않습니다. */
+@media (min-width: 700px) {
+  main { min-height: 0; }
+}
+
+/* ZERO 발바닥 기본 커서 */
+body {
+  cursor: url("assets/zero-cursor.png") 4 4, auto;
+}
+
+/* 클릭 가능한 요소는 기존 손가락 커서 유지 */
+a,
+button,
+summary,
+[role="button"] {
+  cursor: pointer;
+}
+
+/* 텍스트 입력 및 선택 */
+input,
+textarea {
+  cursor: text;
+}
+
+/* 비활성화된 요소 */
+[disabled],
+[aria-disabled="true"] {
+  cursor: not-allowed;
+}
+
+</style>
 </head>
 <body>
-<div class="app" inert>
+<div class="app">
   <header class="topbar">
     <img
       src="assets/giselline-logo.svg"
@@ -215,7 +509,7 @@ footer{color:#ba92a6;}
   </header>
   <main>
     <section class="page active" id="home" aria-labelledby="home-heading">
-      <div class="hero"><div class="hero-decoration hero-decoration-left">✦</div><div class="hero-decoration hero-decoration-right">♡</div><div class="symbol">♡</div><div class="hello">Hello, Gello!</div><div class="hero-sub">GISELLINE · PERSONAL GUIDE</div></div>
+      <div class="hero"><img class="hero-image" src="assets/home-main.png" alt="지젤린 메인 이미지" onload="this.parentElement.classList.add('has-image')" onerror="this.remove()"><div class="hero-decoration hero-decoration-left">✦</div><div class="hero-decoration hero-decoration-right">♡</div><div class="symbol">♡</div><div class="hello">Hello, Gello!</div><div class="hero-sub">GISELLINE · PERSONAL GUIDE</div></div>
       <div class="intro"><div class="eyebrow">WELCOME TO MY LITTLE WORLD</div><h1 id="home-heading">안녕하세요,<br>지젤린입니다.</h1><p>은하☆의 선택을 받아 등장한 핑크빛 마법소녀!<br>사주보고 게임하고 소소한 대화를 나누고 싶어요. ♡<br>˳₊‧˳⁺ ꒰ঌ (꒪ˊ꒳ˋ꒪) ໒꒱ ⁺˳‧₊˳</p></div>
       <div class="stats"><div class="stat"><div class="eyebrow">DEBUT</div><strong>2026.10.03</strong></div><div class="stat"><div class="eyebrow">WITH GISELLINE</div><strong id="debut-counter">D+—</strong></div></div>
       <div class="card"><h2><span class="sym">🪄</span> 조금 더 가까워지는 시간 ♡</h2><div class="menu-cards"><button class="menu-card" data-goto="profile"><span class="num">01</span><span><b>지젤린 알아보기</b><small>기본 정보 · 취향 · 세계관</small></span><span class="arrow">›</span></button><button class="menu-card" data-goto="stream"><span class="num">02</span><span><b>방송 안내</b><small>콘텐츠 · 규칙 · 방송 일정</small></span><span class="arrow">›</span></button><button class="menu-card" data-goto="gallery"><span class="num">03</span><span><b>사진첩 구경하기</b><small>의상 · 일러스트 · 기록</small></span><span class="arrow">›</span></button></div></div>
@@ -223,8 +517,8 @@ footer{color:#ba92a6;}
     </section>
 
     <section class="page" id="profile" aria-labelledby="profile-heading">
-      <div class="profile-cover"><div class="avatar-placeholder" aria-label="프로필 이미지 자리"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2"><circle cx="32" cy="24" r="11"/><path d="M10 55c1-15 12-22 22-22s21 7 22 22"/></svg></div><div><div class="eyebrow">PROFILE ♡</div><h1 id="profile-heading">지젤린</h1><div class="muted" style="font:italic 15px Georgia,serif">Giselline</div><p>큐티발랄엉뚱<br>다채롭고 투명한 마법소녀 ♡</p></div></div>
-      <div class="card"><h2><span class="sym">🎀</span> 기본 정보</h2><div class="data-table"><div class="data-row"><span class="label">이름</span><span class="value">지젤린 (Giselline)</span></div><div class="data-row"><span class="label">생일</span><span class="value">3월 25일</span></div><div class="data-row"><span class="label">오시마크</span><span class="value">🩷🫧</span></div><div class="data-row"><span class="label">소속</span><span class="value">마이밀리밀키 (MyMilliMilky)</span></div><div class="data-row"><span class="label">개인 팬덤</span><span class="value">제로 (ZERO) ♡</span></div><div class="data-row"><span class="label">담당 컬러</span><span class="value">핑크 ♡</span></div><div class="data-row"><span class="label">대표 무기</span><span class="value">마법봉</span></div><div class="data-row"><span class="label">특기</span><span class="value">사주 보기 🔮 · 제로와 티키타카</span></div><div class="data-row"><span class="label">MBTI</span><span class="value">NNNN (N 100%)</span></div><div class="data-row"><span class="label">매력 포인트</span><span class="value">청순앙큼큐티</span></div><div class="data-row"><span class="label">반려동물</span><span class="value">까만 고먐미</span></div></div></div>
+      <div class="profile-cover"><div class="avatar-placeholder" aria-label="지젤린 프로필 이미지"><img class="profile-image" src="assets/profile.png" alt="지젤린 프로필" onload="this.parentElement.classList.add('has-image')" onerror="this.remove()"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2"><circle cx="32" cy="24" r="11"/><path d="M10 55c1-15 12-22 22-22s21 7 22 22"/></svg></div><div><div class="eyebrow">PROFILE ♡</div><h1 id="profile-heading">지젤린</h1><div class="muted" style="font:italic 15px Georgia,serif">Giselline</div><p>큐티발랄엉뚱<br>다채롭고 투명한 마법소녀 ♡</p></div></div>
+      <div class="card"><h2><span class="sym">🎀</span> 기본 정보</h2><div class="data-table"><div class="data-row"><span class="label">이름</span><span class="value">지젤린 (Giselline)</span></div><div class="data-row"><span class="label">생일</span><span class="value">3월 25일</span></div><div class="data-row"><span class="label">오시마크</span><span class="value">🩷🫧</span></div><div class="data-row"><span class="label">소속</span><span class="value">마이밀리밀키 (MyMilliMilky)</span></div><div class="data-row"><span class="label">개인 팬덤</span><span class="value">제로 (쩨로야~) ♡</span></div><div class="data-row"><span class="label">담당 컬러</span><span class="value">핑크 ♡</span></div><div class="data-row"><span class="label">대표 무기</span><span class="value">마법봉</span></div><div class="data-row"><span class="label">특기</span><span class="value">사주 보기 🔮 · 제로와 티키타카</span></div><div class="data-row"><span class="label">MBTI</span><span class="value">NNNN (N 100%)</span></div><div class="data-row"><span class="label">매력 포인트</span><span class="value">청순앙큼큐티</span></div><div class="data-row"><span class="label">반려동물</span><span class="value">까만 고먐미</span></div></div></div>
       <div class="card"><h2><span class="sym">✨</span> 한 줄 소개</h2><p style="font-size:13px;line-height:1.9;text-align:center;margin:6px 0">“은하☆의 선택을 받아 등장한 핑크빛 마법소녀,<br>사주보고 게임하고 소소한 대화를 나누고 싶은  저는 지젤린이에요! ♡”</p></div>
       <div class="card"><h2><span class="sym">😸</span> 키워드</h2><div class="chips"><span class="chip">#마법소녀</span><span class="chip">#사주보기</span><span class="chip">#갑자기상황극</span><span class="chip">#게임</span><span class="chip">#제로와떠들기</span><span class="chip">#청순앙큼큐티</span><span class="chip">#4차원</span></div></div>
       <div class="card"><h2><span class="sym">🥰</span> 좋아하는 것</h2><div class="icon-items"><div class="icon-item"><span class="icon">🍓</span>과일먹기</div><div class="icon-item"><span class="icon">🐈‍⬛</span>고양이</div><div class="icon-item"><span class="icon">💗</span>리본&하트 코어</div><div class="icon-item"><span class="icon">💬</span>제로와 놀기</div></div></div>
@@ -239,7 +533,7 @@ footer{color:#ba92a6;}
       <div class="card"><h2><span class="sym">📺</span> 방송 일정</h2><p class="small muted" style="margin:0">최신 방송 일정은 아래 링크에서 확인해 주세요!</p><a href="#" class="action-link disabled" id="schedule-link" aria-disabled="true">이번 주 방송 일정 확인하기 <span>↗</span></a><p class="small muted" style="margin:10px 0 0"></p></div>
       <div class="card"><h2><span class="sym">🕒</span> 방송 시간</h2><p class="small muted" style="margin:0"><strong>주 등장시간 : 평일 9시경🌃, 주말 아침/낮☀️</strong><br>방송 시간은 변동될 수 있어요. 정확한 시간은 최신 방송 일정에서 확인해 주세요.</p></div>
       <div class="card"><h2><span class="sym">🔎</span> 주요 콘텐츠</h2><div class="content-list"><div><b>저스트 채팅</b><span>일상 이야기와 편안한 대화</span></div><div><b>사주 상담소</b><span>재미있고 쉽게 풀어보는 사주</span></div><div><b>게임</b><span>다양한 게임 플레이(종합게임)</span></div><div><b>합동 방송</b><span>팀원과 함께하는 콘텐츠</span></div></div></div>
-      <div class="card"><h2><span class="sym">✨</span> 방송 규칙</h2><ul class="body-list"><li>제로들끼리 서로 대화는 금지해요.</li><li>타 스트리머나 멤버 언급은 삼가 주세요.</li><li>심한 욕설, 비하, 혐오 발언, 민감한 소재는 언급 금지해요.</li><li>주제와 관련 없는 TMI 및 도배 금지해요.</li><li>서로 존중하고 편안하게 이야기해요. ♡</li></ul><p class="small muted" style="margin:12px 0 0"></p></div>
+      <div class="card"><h2><span class="sym">✨</span> 방송 규칙</h2><ul class="body-list"><li>제로들끼리 서로 대화는 금지해요.</li><li>타 스트리머나 멤버 언급은 삼가 주세요.</li><li>심한 욕설, 비하, 혐오 발언, 민감한 소재는 언급 금지해요.</li><li>주제와 관련 없는 TMI 및 도배 금지해요.</li></ul><p class="small muted" style="margin:12px 0 0"></p></div>
       <div class="card"><h2><span class="sym">😎</span> 자주 묻는 질문 (FAQ)</h2><details><summary>방송은 언제 하나요?</summary><p>최신 방송 스케줄 링크에서 확인해 주세요!</p></details><details><summary>주로 무슨 방송을 하나요?</summary><p>저스트 채팅, 사주 상담소, 게임 등을 진행해요.</p></details><details><summary>사주 상담은 어떻게 신청하나요?</summary><p>사주 관련 공지는 방송과 커뮤니티에서 확인해 주세요. 신청 방식은 추후 확정할 예정이에요.</p></details><details><summary>다시보기는 어디서 보나요?</summary><p>지젤린 유튜브에서 확인할 수 있습니다. ♡</p></details></div>
       <div class="card"><h2><span class="sym">♡</span> 처음 오신 분들에게</h2><p class="small" style="margin:0;line-height:2">편하게 인사하고 자유롭게 얘기 나눠요!<br>궁금한 점은 언제든지 물어봐 주세요.<br>우리 함께 즐겁고 포근한 방송 만들어요. ♡</p></div>
     </section>
@@ -252,30 +546,36 @@ footer{color:#ba92a6;}
     <footer>© GISELLINE · MADE WITH ♡</footer>
   </main>
 </div>
-<nav class="tabbar" aria-label="하단 메뉴" inert>
+<nav class="tabbar" aria-label="하단 메뉴">
   <button class="tab active" data-tab="home" aria-current="page"><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>홈</button>
   <button class="tab" data-tab="profile"><svg viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8z"/></svg>프로필</button>
   <button class="tab" data-tab="stream"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="3"/><path d="m8 3 4 4 4-4"/><circle cx="12" cy="13" r="2"/></svg>방송 안내</button>
   <button class="tab" data-tab="gallery"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8" cy="8" r="1.5"/><path d="m3 17 5-5 4 4 3-3 6 6"/></svg>사진첩</button>
 </nav>
-<div class="overlay" id="viewer" role="dialog" aria-modal="true" aria-label="사진 보기" aria-hidden="true">
-  <div class="viewer-header"><button id="close-viewer" aria-label="닫기">×</button><span id="viewer-index">1 / 1</span><span style="width:39px"></span></div>
-  <div class="viewer-stage" id="viewer-stage"><button id="previous-photo" aria-label="이전 사진">‹</button><div class="viewer-picture" id="viewer-picture"></div><button id="next-photo" aria-label="다음 사진">›</button></div>
-  <div class="viewer-caption"><div id="viewer-title">이미지</div><small id="viewer-subtitle">사진 보기</small></div>
+<div class="overlay gallery-viewer" id="viewer" role="dialog" aria-modal="true" aria-label="사진첩 사진 보기" aria-hidden="true">
+  <div class="viewer-header">
+    <button class="viewer-back" id="close-viewer" aria-label="사진첩 목록으로 돌아가기"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>목록</button>
+    <span id="viewer-index">1 / 2</span><span style="width:45px" aria-hidden="true"></span>
+  </div>
+  <div class="viewer-stage" id="viewer-stage" aria-label="좌우로 밀어 사진 넘기기"><div class="viewer-picture" id="viewer-picture"></div></div>
+  <div class="viewer-thumbnails" id="viewer-thumbnails" aria-label="사진 미리보기"></div>
 </div>
 <script>
   // 수정이 필요한 정보는 이곳에서 관리하세요. 실제 주소를 입력하면 링크가 활성화됩니다.
   const SITE_CONFIG = {
     links: [
-      {name:'치지직', url:''},
-      {name:'유튜브', url:''},
-      {name:'X (트위터)', url:''},
-      {name:'네이버 카페', url:''}
+      {name:'치지직', url:'https://chzzk.naver.com/b9c445b66a47cd4947db59e67349f15f'},
+      {name:'유튜브', url:'https://www.youtube.com/@giselline66'},
+      {name:'X (트위터)', url:'https://x.com/giselline66'},
+      {name:'네이버 카페', url:'https://cafe.naver.com/f-e/cafes/31715804/menus/12?viewType=L'}
     ],
-    scheduleUrl: '',
-    // 갤러리 이미지 예시: {src:'assets/gallery/photo01.png', title:'새 의상', caption:'2026.11 공개'}
-    // 지금은 이미지가 없으므로 시연용 회색 자리 12칸이 보입니다.
-    gallery: []
+    scheduleUrl: 'https://cafe.naver.com/f-e/cafes/31715804/menus/23',
+    // 아래 경로로 파일을 올리면 사진첩에 자동 표시됩니다. 아직 없으면 회색 임시 칸으로 표시됩니다.
+    // 사진첩에는 원본 비율을 유지한 사진도 사용할 수 있습니다.
+    gallery: [
+      {src:'assets/gallery/photo01.png', title:'사진 1', caption:''},
+      {src:'assets/gallery/photo02.png', title:'사진 2', caption:''}
+    ]
   };
 
   const pageNames = {home:'HOME',profile:'PROFILE',stream:'STREAM GUIDE',gallery:'GALLERY'};
@@ -314,7 +614,7 @@ footer{color:#ba92a6;}
   if(validUrl(SITE_CONFIG.scheduleUrl)){scheduleLink.href=SITE_CONFIG.scheduleUrl;scheduleLink.target='_blank';scheduleLink.rel='noopener noreferrer';scheduleLink.classList.remove('disabled');scheduleLink.removeAttribute('aria-disabled');}else{scheduleLink.addEventListener('click',e=>e.preventDefault());}
 
   const photoIcon='<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="6" y="9" width="36" height="30" rx="4"/><circle cx="17" cy="19" r="3"/><path d="m7 34 12-11 8 7 5-5 9 8"/></svg>';
-  const photos=SITE_CONFIG.gallery.length?SITE_CONFIG.gallery:Array.from({length:12},(_,i)=>({src:'',title:`사진 ${i+1}`,caption:'이미지 추가 예정'}));
+  const photos=SITE_CONFIG.gallery.length?SITE_CONFIG.gallery:Array.from({length:2},(_,i)=>({src:'',title:`사진 ${i+1}`,caption:'이미지 추가 예정'}));
   const grid=document.getElementById('gallery-grid');
   document.getElementById('photo-count').textContent=SITE_CONFIG.gallery.length?`${SITE_CONFIG.gallery.length}장`:'이미지 준비 중';
   photos.forEach((p,i)=>{
@@ -322,22 +622,113 @@ footer{color:#ba92a6;}
     if(p.src){const im=document.createElement('img');im.src=p.src;im.alt=p.title;im.loading='lazy';im.onerror=()=>{im.remove();b.innerHTML=photoIcon};b.append(im)}else{b.innerHTML=photoIcon;}
     b.addEventListener('click',()=>openViewer(i));grid.append(b);
   });
-  const viewer=document.getElementById('viewer');const picture=document.getElementById('viewer-picture');const closeBtn=document.getElementById('close-viewer');
-  let index=0;let previousFocus=null;
-  function renderViewer(){const p=photos[index];document.getElementById('viewer-index').textContent=`${index+1} / ${photos.length}`;document.getElementById('viewer-title').textContent=p.title||'사진';document.getElementById('viewer-subtitle').textContent=p.caption||'';picture.replaceChildren();if(p.src){const im=document.createElement('img');im.src=p.src;im.alt=p.title||'갤러리 사진';im.onerror=()=>{picture.innerHTML=photoIcon};picture.append(im)}else{picture.innerHTML=photoIcon;}}
-  function openViewer(i){index=i;previousFocus=document.activeElement;renderViewer();viewer.classList.add('open');viewer.setAttribute('aria-hidden','false');document.body.classList.add('viewer-open');document.body.style.overflow='hidden';closeBtn.focus();}
-  function closeViewer(){viewer.classList.remove('open');viewer.setAttribute('aria-hidden','true');document.body.classList.remove('viewer-open');document.body.style.overflow='';previousFocus?.focus();}
-  function nextPhoto(step){index=(index+step+photos.length)%photos.length;renderViewer();}
+  const viewer=document.getElementById('viewer');
+  const picture=document.getElementById('viewer-picture');
+  const closeBtn=document.getElementById('close-viewer');
+  const thumbStrip=document.getElementById('viewer-thumbnails');
+  const stage=document.getElementById('viewer-stage');
+  let index=0;
+  let previousFocus=null;
+
+  // Build the miniature photo strip from the same gallery data.
+  photos.forEach((p,i)=>{
+    const button=document.createElement('button');
+    button.type='button';
+    button.className='viewer-thumb';
+    button.setAttribute('aria-label',`${i+1}번째 사진 보기`);
+    if(p.src){
+      const img=document.createElement('img');
+      img.src=p.src;
+      img.alt='';
+      img.draggable=false;
+      img.onerror=()=>{button.innerHTML=photoIcon;};
+      button.append(img);
+    }else{
+      button.innerHTML=photoIcon;
+    }
+    button.addEventListener('click',()=>{index=i;renderViewer();});
+    thumbStrip.append(button);
+  });
+
+  function renderViewer(){
+    const p=photos[index];
+    document.getElementById('viewer-index').textContent=`${index+1} / ${photos.length}`;
+    picture.replaceChildren();
+    if(p.src){
+      const img=document.createElement('img');
+      img.src=p.src;
+      img.alt=p.title||`사진 ${index+1}`;
+      img.draggable=false;
+      img.onerror=()=>{picture.innerHTML=photoIcon;};
+      picture.append(img);
+    }else{
+      picture.innerHTML=photoIcon;
+    }
+    [...thumbStrip.children].forEach((button,i)=>{
+      const active=i===index;
+      button.classList.toggle('active',active);
+      button.setAttribute('aria-pressed',String(active));
+      if(active) button.scrollIntoView({block:'nearest',inline:'nearest'});
+    });
+  }
+  function openViewer(i){
+    index=i;
+    previousFocus=document.activeElement;
+    renderViewer();
+    viewer.classList.add('open');
+    viewer.setAttribute('aria-hidden','false');
+    document.body.classList.add('viewer-open');
+    document.body.style.overflow='hidden';
+    closeBtn.focus();
+  }
+  function closeViewer(){
+    viewer.classList.remove('open');
+    viewer.setAttribute('aria-hidden','true');
+    document.body.classList.remove('viewer-open');
+    document.body.style.overflow='';
+    previousFocus?.focus();
+  }
+  function nextPhoto(step){
+    index=(index+step+photos.length)%photos.length;
+    renderViewer();
+  }
   closeBtn.addEventListener('click',closeViewer);
-  document.getElementById('previous-photo').addEventListener('click',()=>nextPhoto(-1));
-  document.getElementById('next-photo').addEventListener('click',()=>nextPhoto(1));
-  viewer.addEventListener('click',e=>{if(e.target===viewer)closeViewer();});
-  document.addEventListener('keydown',e=>{if(!viewer.classList.contains('open'))return;if(e.key==='Escape')closeViewer();if(e.key==='ArrowLeft')nextPhoto(-1);if(e.key==='ArrowRight')nextPhoto(1);if(e.key==='Tab'){const controls=[closeBtn,document.getElementById('previous-photo'),document.getElementById('next-photo')];const n=controls.indexOf(document.activeElement);if(e.shiftKey&&n===0){controls.at(-1).focus();e.preventDefault()}else if(!e.shiftKey&&n===controls.length-1){controls[0].focus();e.preventDefault()}}});
-  let startX=0;const stage=document.getElementById('viewer-stage');stage.addEventListener('touchstart',e=>{startX=e.changedTouches[0].clientX},{passive:true});stage.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-startX;if(Math.abs(dx)>55)nextPhoto(dx<0?1:-1)},{passive:true});
+  document.addEventListener('keydown',e=>{
+    if(!viewer.classList.contains('open'))return;
+    if(e.key==='Escape'){closeViewer();return;}
+    if(e.key==='ArrowLeft'){e.preventDefault();nextPhoto(-1);}
+    if(e.key==='ArrowRight'){e.preventDefault();nextPhoto(1);}
+    if(e.key==='Tab'){
+      const controls=[closeBtn,...thumbStrip.querySelectorAll('button')];
+      const n=controls.indexOf(document.activeElement);
+      if(e.shiftKey&&n===0){controls.at(-1).focus();e.preventDefault();}
+      else if(!e.shiftKey&&n===controls.length-1){controls[0].focus();e.preventDefault();}
+    }
+  });
+
+  // Pointer events work for mobile swipe and desktop mouse-drag.
+  let pointerStart=null;
+  stage.addEventListener('pointerdown',e=>{
+    if(e.button!==0 && e.pointerType==='mouse') return;
+    pointerStart={id:e.pointerId,x:e.clientX,y:e.clientY};
+    stage.classList.add('dragging');
+  }); 
+  stage.addEventListener('pointerup',e=>{
+    if(!pointerStart||e.pointerId!==pointerStart.id)return;
+    const dx=e.clientX-pointerStart.x;
+    const dy=e.clientY-pointerStart.y;
+    if(Math.abs(dx)>45 && Math.abs(dx)>Math.abs(dy)*1.2){
+      nextPhoto(dx<0?1:-1);
+    }
+    pointerStart=null;
+    stage.classList.remove('dragging');
+  });
+  stage.addEventListener('pointercancel',()=>{
+    pointerStart=null;
+    stage.classList.remove('dragging');
+  });
+  stage.addEventListener('dragstart',e=>e.preventDefault());
 </script>
-<!-- 홈페이지 준비중 화면 -->
-<div id="coming-soon">
-  <div class="coming-soon-text">~준비중~</div>
-</div>
+
 </body>
 </html>
